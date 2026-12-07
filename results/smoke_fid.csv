@@ -1,0 +1,2 @@
+sampler,eta,S,n_samples,seed,fid,is_mean,is_std,sample_time_s,imgs_per_s,gpu,model,spacing
+ddim,0.0,50,1000,0,38.969,7.256,0.483,68.19,14.66,NVIDIA L4,google/ddpm-cifar10-32,quad

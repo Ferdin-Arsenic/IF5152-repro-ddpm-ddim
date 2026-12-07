@@ -1,0 +1,8 @@
+{
+  "steps": 50,
+  "n": 16,
+  "seed": 0,
+  "device": "cuda",
+  "max_abs_diff_eta0": 0.0006817765533924103,
+  "max_abs_diff_eta1": 0.0004490166902542114
+}
