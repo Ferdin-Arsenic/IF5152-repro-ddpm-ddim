@@ -6,9 +6,9 @@ from-scratch training run. Full plan: [SPEC.md](SPEC.md).
 
 ## Setup
 Real runs: Google Colab, A100 runtime. Open a notebook from `notebooks/` and add a Colab secret `GH_TOKEN`
-(a GitHub token with access to this private repo). The notebooks clone the repo, `pip install -r requirements.txt`,
-call `src/` scripts, keep big outputs (samples, checkpoints) on Google Drive under `MyDrive/if5152_g1/`, and
-commit only small files in `results/`.
+(a GitHub token with access to this private repo). The notebooks clone the repo into Google Drive (`MyDrive/if5152_g1/repo_<nb>`, symlinked to `/content/repo`),
+so `results/` survives a runtime drop. Samples and checkpoints also go to `MyDrive/if5152_g1/`. After a disconnect,
+reconnect and Run all: finished work is skipped and training resumes from `last.pt`. Only small files in `results/` are committed.
 
 Local CPU smoke tests (no GPU needed):
 ```bash
