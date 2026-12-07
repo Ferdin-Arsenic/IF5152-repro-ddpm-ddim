@@ -30,7 +30,7 @@ The DDIM table also has η = 0.2 and 0.5 rows; add them only if time allows.
 Run them in this order. Each one writes a CSV/JSON to `results/` and a log to `results/logs/`.
 
 ### E0 — Environment audit (Phase 1)
-- `src/env_report.py`: GPU name, VRAM, driver, CUDA, torch / diffusers / torch-fidelity versions, Python, free disk. Output: `results/env_colab_a100.json`.
+- `src/env_report.py`: GPU name, VRAM, driver, CUDA, torch / diffusers / torch-fidelity versions, Python, free disk. Output: `results/env_colab.json`.
 - In Colab, `pip freeze` and pin the versions you actually used in `requirements.txt`.
 
 ### E1 — Main replication: pretrained DDPM + DDIM sampling (core of the grade)

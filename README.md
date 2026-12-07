@@ -5,7 +5,7 @@ with the official DDPM CIFAR-10 checkpoint (`google/ddpm-cifar10-32`, HF revisio
 from-scratch training run. Full plan: [SPEC.md](SPEC.md).
 
 ## Setup
-Real runs: Google Colab, A100 runtime. Open a notebook from `notebooks/` and add a Colab secret `GH_TOKEN`
+Real runs: Google Colab, L4 GPU runtime (A100 also works; the GPU name is recorded in every result). Open a notebook from `notebooks/` and add a Colab secret `GH_TOKEN`
 (a GitHub token with access to this private repo). The notebooks clone the repo into Google Drive (`MyDrive/if5152_g1/repo_<nb>`, symlinked to `/content/repo`),
 so `results/` survives a runtime drop. Samples and checkpoints also go to `MyDrive/if5152_g1/`. After a disconnect,
 reconnect and Run all: finished work is skipped and training resumes from `last.pt`. Only small files in `results/` are committed.
@@ -23,7 +23,7 @@ python -m venv .venv && .venv/Scripts/python -m pip install torch torchvision --
 ## Reproduction commands
 | Exp | What | Notebook | Command (core) | Output |
 |---|---|---|---|---|
-| E0 | environment | `00_env_and_smoke` | `python -m src.env_report --out results/env_colab_a100.json` | `results/env_colab_a100.json` |
+| E0 | environment | `00_env_and_smoke` | `python -m src.env_report --out results/env_colab.json` | `results/env_colab.json` |
 | E1 | manual DDIM check | `00_env_and_smoke` | `python -m src.ddim_manual --steps 50 --n 16 --out results/ddim_manual_check.json` | `results/ddim_manual_check.json` |
 | E1 | samples per (sampler, S, η) | `01_pretrained_ddim_fid` | `python -m src.sample --sampler ddim --steps 50 --eta 0 --n 50000 --batch-size 1000 --seed 0 --out <drive dir>` | Drive `samples/<cell>/` |
 | E2 | FID/IS vs CIFAR-10 train | `01_pretrained_ddim_fid` | `python -m src.fid --samples <drive dir> --csv results/e1_fid_table.csv` | `results/e1_fid_table.csv` |

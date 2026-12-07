@@ -45,6 +45,7 @@ def main():
 
     torch.manual_seed(args.seed)
     device = torch.device("cuda" if torch.cuda.is_available() and not args.quick else "cpu")
+    gpu = torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu"
     ckpt_dir = Path(args.ckpt_dir)
     ckpt_dir.mkdir(parents=True, exist_ok=True)
 
@@ -78,7 +79,7 @@ def main():
     log_f = open(args.log, "a", newline="")
     log = csv.writer(log_f)
     if new_log:
-        log.writerow(["step", "loss", "lr", "steps_per_s", "wall_clock_h", "peak_mem_gb", "bf16", "batch_size"])
+        log.writerow(["step", "loss", "lr", "steps_per_s", "wall_clock_h", "peak_mem_gb", "bf16", "batch_size", "gpu"])
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
 
@@ -110,7 +111,7 @@ def main():
                 wall_s += dt
                 peak = torch.cuda.max_memory_allocated() / 1e9 if device.type == "cuda" else None
                 log.writerow([step, round(loss_sum / n_loss, 5), warm.get_last_lr()[0], round(n_loss / dt, 2),
-                              round(wall_s / 3600, 4), peak and round(peak, 2), args.bf16, args.batch_size])
+                              round(wall_s / 3600, 4), peak and round(peak, 2), args.bf16, args.batch_size, gpu])
                 log_f.flush()
                 print(f"step {step} loss {loss_sum / n_loss:.4f} {n_loss / dt:.2f} it/s", flush=True)
                 loss_sum, n_loss, t_log = 0.0, 0, time.perf_counter()
