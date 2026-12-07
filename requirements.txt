@@ -1,0 +1,7 @@
+# torch/torchvision come from the Colab image; their versions are recorded by src.env_report.
+# Versions below were tested locally (CPU smoke tests); re-pin from Colab `pip freeze` after E0.
+diffusers==0.43.0
+torch-fidelity==0.4.0
+scipy
+matplotlib
+pandas

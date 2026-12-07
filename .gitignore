@@ -1,0 +1,26 @@
+# data, checkpoints, sample dumps
+data/
+checkpoints/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*.npz
+*.zip
+*.tar.gz
+reference/papers/
+
+# python / notebooks
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+.env
+
+# os / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json

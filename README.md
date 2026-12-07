@@ -1,0 +1,39 @@
+# IF5152 Reproducibility Project — Track G1: DDPM & DDIM on CIFAR-10
+
+Replicates DDPM (Ho et al., NeurIPS 2020) FID/IS and the DDIM steps-vs-FID trade-off (Song et al., ICLR 2021)
+with the official DDPM CIFAR-10 checkpoint (`google/ddpm-cifar10-32`, HF revision `267b167`), plus a reduced-scale
+from-scratch training run. Full plan: [SPEC.md](SPEC.md).
+
+## Setup
+Real runs: Google Colab, A100 runtime. Open a notebook from `notebooks/` and add a Colab secret `GH_TOKEN`
+(a GitHub token with access to this private repo). The notebooks clone the repo, `pip install -r requirements.txt`,
+call `src/` scripts, keep big outputs (samples, checkpoints) on Google Drive under `MyDrive/if5152_g1/`, and
+commit only small files in `results/`.
+
+Local CPU smoke tests (no GPU needed):
+```bash
+python -m venv .venv && .venv/Scripts/python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+.venv/Scripts/python -m pip install -r requirements.txt
+.venv/Scripts/python -m src.ddim_manual --quick                     # manual DDIM == diffusers DDIMScheduler
+.venv/Scripts/python -m src.sample --quick --sampler ddim --steps 10 --eta 1 --out tmp/s
+.venv/Scripts/python -m src.fid --quick --samples tmp/s --csv tmp/fid.csv   # FID(x, x) = 0
+.venv/Scripts/python -m src.train --quick --ckpt-dir tmp/e5 --log tmp/e5.csv
+```
+
+## Reproduction commands
+| Exp | What | Notebook | Command (core) | Output |
+|---|---|---|---|---|
+| E0 | environment | `00_env_and_smoke` | `python -m src.env_report --out results/env_colab_a100.json` | `results/env_colab_a100.json` |
+| E1 | manual DDIM check | `00_env_and_smoke` | `python -m src.ddim_manual --steps 50 --n 16 --out results/ddim_manual_check.json` | `results/ddim_manual_check.json` |
+| E1 | samples per (sampler, S, η) | `01_pretrained_ddim_fid` | `python -m src.sample --sampler ddim --steps 50 --eta 0 --n 50000 --batch-size 1000 --seed 0 --out <drive dir>` | Drive `samples/<cell>/` |
+| E2 | FID/IS vs CIFAR-10 train | `01_pretrained_ddim_fid` | `python -m src.fid --samples <drive dir> --csv results/e1_fid_table.csv` | `results/e1_fid_table.csv` |
+| E5 | train from scratch | `02_train_scratch` | `python -m src.train --ckpt-dir <drive>/e5 --max-steps 150000 --bf16` | `results/logs/e5_train_log.csv`, `results/e5_fid.csv` |
+
+`--sampler ddpm` is the DDPM ancestral sampler with σ² = β (`fixed_large`, the "σ̂" row of DDIM Table 1).
+Sampling and training both resume where they stopped if a command is re-run with the same arguments.
+
+Not built yet: E3 plots and visual strip, E4 FID-estimator study, E6 gap table, `src/plots.py`, report.
+
+## Repo
+`src/` scripts · `notebooks/` Colab orchestration · `results/` CSV/JSON/plots/logs ·
+`docs/learning-notes.md` · `docs/ai-audit-log.md` · `reference/` course material (read-only).
