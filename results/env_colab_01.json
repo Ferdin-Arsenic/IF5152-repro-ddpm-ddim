@@ -1,0 +1,13 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "cudnn": 92801,
+  "diffusers": "0.43.0",
+  "torch_fidelity": "0.4.0",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "vram_gb": 42.4,
+  "driver": "580.82.07",
+  "disk_free_gb": 240.3
+}
