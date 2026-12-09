@@ -6,3 +6,4 @@ ddim,0.0,20,50000,0,6.973,8.761,0.126,307.12,162.8,NVIDIA A100-SXM4-40GB,/conten
 ddim,1.0,20,50000,0,18.146,8.292,0.108,309.6,161.5,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
 ddpm,sigma_hat,20,50000,0,134.646,3.985,0.037,309.61,161.49,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
 ddim,0.0,50,50000,0,4.716,8.976,0.162,767.74,65.13,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
+ddim,1.0,50,50000,0,8.152,8.855,0.123,774.09,64.59,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
