@@ -1,0 +1,5 @@
+sampler,eta,S,n_samples,seed,fid,is_mean,is_std,sample_time_s,imgs_per_s,gpu,model,spacing
+ddim,0.0,100,10000,0,157.319,3.618,0.054,306.87,32.59,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/e5/ema_step0025000,quad
+ddim,0.0,100,10000,0,35.882,6.714,0.126,307.05,32.57,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/e5/ema_step0050000,quad
+ddim,0.0,100,10000,0,10.004,8.049,0.236,307.04,32.57,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/e5/ema_step0100000,quad
+ddim,0.0,100,10000,0,8.262,8.349,0.215,307.07,32.57,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/e5/ema_step0150000,quad
