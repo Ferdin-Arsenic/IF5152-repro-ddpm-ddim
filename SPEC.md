@@ -78,8 +78,7 @@ src/
   env_report.py  sample.py  ddim_manual.py  fid.py  train.py  bench.py  plots.py
 notebooks/
   00_env_and_smoke.ipynb      E0 + 1k-sample smoke test
-  01_pretrained_ddim_fid.ipynb E1–E4
-  02_train_scratch.ipynb      E5
+  01_pretrained_and_scratch.ipynb  E1–E5 (merged former 01 + 02; one A100 session)
 results/
   *.csv *.json  plots/  samples/ (small PNG grids only)  logs/
 docs/

@@ -25,9 +25,9 @@ python -m venv .venv && .venv/Scripts/python -m pip install torch torchvision --
 |---|---|---|---|---|
 | E0 | environment | `00_env_and_smoke` | `python -m src.env_report --out results/env_colab.json` | `results/env_colab.json` |
 | E1 | manual DDIM check | `00_env_and_smoke` | `python -m src.ddim_manual --steps 50 --n 16 --out results/ddim_manual_check.json` | `results/ddim_manual_check.json` |
-| E1 | samples per (sampler, S, η) | `01_pretrained_ddim_fid` | `python -m src.sample --sampler ddim --steps 50 --eta 0 --n 50000 --batch-size 1000 --seed 0 --out <drive dir>` | Drive `samples/<cell>/` |
-| E2 | FID/IS vs CIFAR-10 train | `01_pretrained_ddim_fid` | `python -m src.fid --samples <drive dir> --csv results/e1_fid_table.csv` | `results/e1_fid_table.csv` |
-| E5 | train from scratch | `02_train_scratch` | `python -m src.train --ckpt-dir <drive>/e5 --max-steps 150000 --bf16` | `results/logs/e5_train_log.csv`, `results/e5_fid.csv` |
+| E1 | samples per (sampler, S, η) | `01_pretrained_and_scratch` | `python -m src.sample --sampler ddim --steps 50 --eta 0 --n 50000 --batch-size 1000 --seed 0 --out <drive dir>` | Drive `samples/<cell>/` |
+| E2 | FID/IS vs CIFAR-10 train | `01_pretrained_and_scratch` | `python -m src.fid --samples <drive dir> --csv results/e1_fid_table.csv` | `results/e1_fid_table.csv` |
+| E5 | train from scratch | `01_pretrained_and_scratch` | `python -m src.train --ckpt-dir <drive>/e5 --max-steps 150000 --bf16` | `results/logs/e5_train_log.csv`, `results/e5_fid.csv` |
 
 `--sampler ddpm` is the DDPM ancestral sampler with σ² = β (`fixed_large`, the "σ̂" row of DDIM Table 1).
 Sampling and training both resume where they stopped if a command is re-run with the same arguments.
