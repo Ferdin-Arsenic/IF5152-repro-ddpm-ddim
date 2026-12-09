@@ -9,5 +9,5 @@
   "gpu": "NVIDIA A100-SXM4-40GB",
   "vram_gb": 42.4,
   "driver": "580.82.07",
-  "disk_free_gb": 240.3
+  "disk_free_gb": 237.4
 }
