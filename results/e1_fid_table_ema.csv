@@ -2,3 +2,4 @@ sampler,eta,S,n_samples,seed,fid,is_mean,is_std,sample_time_s,imgs_per_s,gpu,mod
 ddim,0.0,10,50000,0,13.532,8.3,0.096,153.51,325.71,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
 ddim,1.0,10,50000,0,41.118,7.108,0.083,154.9,322.78,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
 ddpm,sigma_hat,10,50000,0,269.532,1.71,0.01,154.84,322.92,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
+ddim,0.0,20,50000,0,6.973,8.761,0.126,307.12,162.8,NVIDIA A100-SXM4-40GB,/content/drive/MyDrive/if5152_g1/ema_cifar10,quad
