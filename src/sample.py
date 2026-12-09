@@ -69,6 +69,11 @@ def load_samples(out_dir, n=None):
     return imgs[:n] if n else imgs
 
 
+def part_gpu(part):
+    z = np.load(part)
+    return str(z["gpu"]) if "gpu" in z.files else "unrecorded"  # parts written before the gpu field existed
+
+
 def _sync(device):
     if device.type == "cuda":
         torch.cuda.synchronize()
@@ -117,6 +122,8 @@ def main():
         torch.cuda.reset_peak_memory_stats()
 
     n_chunks = math.ceil(args.n / args.batch_size)
+    gpu = torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu"
+    generated = 0
     for i in range(n_chunks):
         part = out / f"part_{i:05d}.npz"
         if part.exists():
@@ -132,9 +139,13 @@ def main():
             x = run_sampler(unet, sched, x.to(device), args.eta, g)
         _sync(device)
         dt = time.perf_counter() - t0
-        np.savez(part, imgs=to_uint8(x), time_s=dt)
+        generated += b
+        np.savez(part, imgs=to_uint8(x), time_s=dt, gpu=gpu)
         print(f"chunk {i + 1}/{n_chunks}: {b} imgs in {dt:.1f}s ({b / dt:.1f} img/s)", flush=True)
 
+    if not generated and (out / "meta.json").exists():
+        print("already complete, meta.json kept")  # rewriting would replace measured peak memory and device
+        return
     parts = sorted(out.glob("part_*.npz"))
     n_done = sum(len(np.load(p)["imgs"]) for p in parts)
     total_s = sum(float(np.load(p)["time_s"]) for p in parts)  # measured per chunk, survives resumes
@@ -144,7 +155,7 @@ def main():
         "scheduler": dict(sched.config), "timesteps": timesteps,
         "n_generated": n_done, "sample_time_s": round(total_s, 2),
         "imgs_per_s": round(n_done / total_s, 2),
-        "device": torch.cuda.get_device_name(0) if device.type == "cuda" else "cpu",
+        "device": " + ".join(sorted({part_gpu(p) for p in parts})),  # of the timed parts, not of this run
         "peak_mem_gb_last_run": round(torch.cuda.max_memory_allocated() / 1e9, 2) if device.type == "cuda" else None,
         "torch": torch.__version__,
     }

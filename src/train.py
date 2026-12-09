@@ -60,7 +60,7 @@ def main():
     step, wall_s = 0, 0.0
     last = ckpt_dir / "last.pt"
     if last.exists():
-        ck = torch.load(last, map_location=device, weights_only=False)
+        ck = torch.load(last, map_location="cpu", weights_only=False)  # set_rng_state needs a CPU tensor
         unet.load_state_dict(ck["unet"]); ema.load_state_dict(ck["ema"])
         opt.load_state_dict(ck["opt"]); warm.load_state_dict(ck["warm"])
         step, wall_s = ck["step"], ck["wall_s"]

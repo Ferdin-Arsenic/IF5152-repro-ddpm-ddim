@@ -1,7 +1,7 @@
 # IF5152 Reproducibility Project — Track G1: DDPM & DDIM on CIFAR-10
 
 Replicates DDPM (Ho et al., NeurIPS 2020) FID/IS and the DDIM steps-vs-FID trade-off (Song et al., ICLR 2021)
-with the official DDPM CIFAR-10 checkpoint (`google/ddpm-cifar10-32`, HF revision `267b167`), plus a reduced-scale
+with the official DDPM CIFAR-10 EMA weights (built by `src/ema_weights.py`; `google/ddpm-cifar10-32`, HF revision `267b167`, is the non-EMA copy and serves as the ablation), plus a reduced-scale
 from-scratch training run. Full plan: [SPEC.md](SPEC.md).
 
 ## Setup

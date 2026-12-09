@@ -34,7 +34,7 @@ Run them in this order. Each one writes a CSV/JSON to `results/` and a log to `r
 - In Colab, `pip freeze` and pin the versions you actually used in `requirements.txt`.
 
 ### E1 — Main replication: pretrained DDPM + DDIM sampling (core of the grade)
-- Model: `google/ddpm-cifar10-32` from HuggingFace (the official DDPM CIFAR-10 EMA checkpoint, ported). Record the model revision hash.
+- Model: `google/ddpm-cifar10-32` from HuggingFace (the official DDPM CIFAR-10 **non-EMA** checkpoint, ported; the papers' numbers need the EMA weights, built by `src/ema_weights.py`). Record the model revision hash.
 - `src/sample.py`: generate N images for a given (sampler, S, η, seed, batch size). Save them as uint8 PNG files or one `.npz` to Drive. Log wall-clock time and images/sec (call `torch.cuda.synchronize()` before stopping the timer), plus peak memory.
 - Grid: S ∈ {10, 20, 50, 100, 1000} × {η = 0, η = 1} at minimum. Add the σ̂ row if the scheduler supports it (`DDPMScheduler` with `variance_type="fixed_large"` at S = 1000 corresponds to the DDPM paper's 3.17).
 - Sample count: 50k per cell is the target. First time S = 1000 on A100 with 1k images, extrapolate, and tell the user the cost before launching. If needed, use 50k for the key cells and 10k for the rest, and say so in the table.

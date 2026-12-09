@@ -1,16 +1,16 @@
 sampler,eta,S,n_samples,seed,fid,is_mean,is_std,sample_time_s,imgs_per_s,gpu,model,spacing
-ddim,0.0,10,50000,0,22.801,7.684,0.091,674.73,74.1,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
-ddim,0.0,20,50000,0,13.116,8.282,0.101,1354.7,36.91,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
-ddim,0.0,50,50000,0,9.688,8.561,0.096,3385.15,14.77,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
+ddim,0.0,10,50000,0,22.801,7.684,0.091,674.73,74.1,NVIDIA L4,google/ddpm-cifar10-32,quad
+ddim,0.0,20,50000,0,13.116,8.282,0.101,1354.7,36.91,NVIDIA L4,google/ddpm-cifar10-32,quad
+ddim,0.0,50,50000,0,9.688,8.561,0.096,3385.15,14.77,NVIDIA L4,google/ddpm-cifar10-32,quad
 ddim,0.0,100,50000,0,8.912,8.639,0.092,1537.51,32.52,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
 ddim,0.0,1000,10000,0,14.489,8.282,0.205,3078.83,3.25,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,leading
-ddim,1.0,10,50000,0,52.56,6.437,0.093,678.95,73.64,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
-ddim,1.0,20,50000,0,24.637,7.75,0.083,1357.88,36.82,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
-ddim,1.0,50,50000,0,12.722,8.447,0.082,1035.92,48.27,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
+ddim,1.0,10,50000,0,52.56,6.437,0.093,678.95,73.64,NVIDIA L4,google/ddpm-cifar10-32,quad
+ddim,1.0,20,50000,0,24.637,7.75,0.083,1357.88,36.82,NVIDIA L4,google/ddpm-cifar10-32,quad
+ddim,1.0,50,50000,0,12.722,8.447,0.082,1035.92,48.27,NVIDIA L4 + NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
 ddim,1.0,100,50000,0,10.185,8.602,0.081,1550.18,32.25,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
 ddim,1.0,1000,10000,0,12.656,8.37,0.171,3095.77,3.23,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,leading
-ddpm,sigma_hat,10,50000,0,287.841,1.569,0.01,678.87,73.65,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
-ddpm,sigma_hat,20,50000,0,178.318,2.922,0.027,1358.5,36.81,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
+ddpm,sigma_hat,10,50000,0,287.841,1.569,0.01,678.87,73.65,NVIDIA L4,google/ddpm-cifar10-32,quad
+ddpm,sigma_hat,20,50000,0,178.318,2.922,0.027,1358.5,36.81,NVIDIA L4,google/ddpm-cifar10-32,quad
 ddpm,sigma_hat,50,50000,0,61.282,6.598,0.09,759.65,65.82,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
 ddpm,sigma_hat,100,50000,0,25.495,8.088,0.108,1492.53,33.5,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,quad
 ddpm,sigma_hat,1000,10000,0,14.425,8.415,0.128,3102.71,3.22,NVIDIA A100-SXM4-40GB,google/ddpm-cifar10-32,leading
