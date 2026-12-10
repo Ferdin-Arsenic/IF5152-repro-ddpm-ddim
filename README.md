@@ -34,7 +34,7 @@ Sampling and training both resume where they stopped if a command is re-run with
 
 Report figures (local, CPU, from the committed CSVs): `python -m src.plots` → `results/plots/fig1–fig4`.
 Sample strip (needs the Drive samples; a Colab CPU runtime is enough): `python -m src.plots --samples <drive>/if5152_g1/samples` → `fig5_samples.png`.
-Report: [report.md](report.md), and `report.docx` built from it with `python -m src.report_docx` (needs `pypandoc_binary` and `python-docx`, local only). E6 gap table is in report §2.
+Report: [report.pdf](report.pdf), with the same text as [report.md](report.md) and `report.docx`. E6 gap table is in report §2.
 
 Not built: full E4 FID-estimator study (only two n-pairs, 1k-vs-50k and 10k-vs-50k, see report §4.3).
 
