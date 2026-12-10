@@ -79,18 +79,15 @@ def fit(table, width, cap):
 
 
 def end_section(doc, el, cols):
-    """Make `el` the last block of a section with `cols` columns (adds an empty paragraph after a table)."""
-    if el.tag != qn("w:p"):
-        p = OxmlElement("w:p")
-        el.addnext(p)
-        el = p
-        Paragraph(el, doc._body).paragraph_format.space_after = Pt(0)
-    para = Paragraph(el, doc._body)
-    if para.alignment != WD_ALIGN_PARAGRAPH.CENTER:  # Word fully justifies a line that ends in a section break
-        para.alignment = WD_ALIGN_PARAGRAPH.LEFT
+    """End a section with `cols` columns right after `el`. The break goes in an empty 1 pt paragraph:
+    a table cannot hold it, and Word fully justifies a text line that ends in a section break."""
+    p = OxmlElement("w:p")
+    el.addnext(p)
+    pf = Paragraph(p, doc._body).paragraph_format
+    pf.space_before, pf.space_after, pf.line_spacing = Pt(0), Pt(0), Pt(1)
     s = deepcopy(doc.element.body.sectPr)
     s.find(qn("w:cols")).set(qn("w:num"), str(cols))
-    el.get_or_add_pPr().append(s)
+    p.get_or_add_pPr().append(s)
 
 
 def main():

@@ -1,6 +1,6 @@
 # Reproduksi DDPM dan Trade-off Langkah Sampling–FID DDIM pada CIFAR-10
 
-[ISI: Nama lengkap] ([ISI: NIM])\
+Ferdin Arsenarendra Purtadi (13523117)\
 Program Studi Teknik Informatika, Sekolah Teknik Elektro dan Informatika, Institut Teknologi Bandung\
 Proyek Individu IF5152 Deep Learning for Computer Vision, Track G1
 
@@ -134,7 +134,9 @@ Berdasarkan Tabel VI dan Gambar 3, diperoleh dua insight sebagai berikut :
 - **Biaya per langkah DDIM dan DDPM praktis identik**, yakni kurang lebih 0,31 detik per 1000 gambar per langkah, karena keduanya memanggil U-Net satu kali per langkah. Waktu sampling linear terhadap S. Oleh karena itu, **seluruh keunggulan DDIM ada di kualitas per langkah, bukan di kecepatan per langkah**.
 - **DDIM 100 langkah hampir menyamai DDPM 1000 langkah.** Pada 100 langkah (10× lebih cepat), DDIM hanya kehilangan 1,0 poin FID dibandingkan DDPM 1000 langkah, sedangkan DDPM 100 langkah kehilangan 6,2 poin. Sebaliknya, pada S = 1000 justru DDPM σ̂ yang terbaik (3,18 vs 4,04).
 
-**Mekanisme.** DDPM ancestral menyuntikkan noise baru di setiap langkah dengan variansi 1 − ᾱ_t/ᾱ_t′. Saat langkah dilompati, variansi ini membesar dan tidak sempat dihapus oleh langkah berikutnya. Sebaliknya, DDIM η = 0 hanya bergantung pada marginal q(x_t | x₀), yakni satu-satunya hal yang dilatih oleh L_simple, sehingga tidak menambah noise dan trajektorinya merupakan diskretisasi ODE yang mulus. Bukti langsungnya, dengan model dan τ yang sama, penambahan kembali noise (η = 1) menaikkan FID S = 10 dari 13,5 ke 41,1. Gambar 4 memakai x_T yang sama di semua sel. Menurut [2, §5.2], η = 0 mempertahankan konten tingkat tinggi untuk τ yang berbeda. [ISI: observasi dari Gambar 4 setelah gambarnya dibuat.]
+**Mekanisme.** DDPM ancestral menyuntikkan noise baru di setiap langkah dengan variansi 1 − ᾱ_t/ᾱ_t′. Saat langkah dilompati, variansi ini membesar dan tidak sempat dihapus oleh langkah berikutnya. Sebaliknya, DDIM η = 0 hanya bergantung pada marginal q(x_t | x₀), yakni satu-satunya hal yang dilatih oleh L_simple, sehingga tidak menambah noise dan trajektorinya merupakan diskretisasi ODE yang mulus. Bukti langsungnya, dengan model dan τ yang sama, penambahan kembali noise (η = 1) menaikkan FID S = 10 dari 13,5 ke 41,1. Gambar 4 memakai x_T yang sama di semua sel. Menurut [2, §5.2], η = 0 mempertahankan konten tingkat tinggi untuk τ yang berbeda.
+
+Berdasarkan Gambar 4, diketahui bahwa pada DDIM η = 0 konten sampel hampir tidak berubah terhadap S, yakni 4 dari 6 posisi menampilkan objek yang sama dari S = 10 sampai S = 1000, sedangkan langkah tambahan cenderung hanya mempertajam detail. Hal ini sesuai dengan klaim [2, §5.2]. Sebaliknya, pada DDIM η = 1 objeknya berganti antar-S. Hal ini diperkirakan terjadi karena noise yang disuntikkan di setiap langkah berbeda ketika jumlah langkahnya berbeda. Sampel DDPM σ̂ pada S = 10 dan 20 masih dipenuhi noise berwarna, sesuai dengan FID 269,53 dan 134,65, dan noise tersebut baru hilang pada S = 1000. Selain itu, pada S yang sama komposisi sampel DDPM σ̂ cenderung sama dengan DDIM η = 1 (paling jelas pada S = 50–1000). Hal ini diperkirakan terjadi karena kedua sampler memakai x_T dan urutan noise per langkah yang sama dan hanya berbeda pada besar variansinya, tetapi dugaan ini belum diuji.
 
 ![Sampel](results/plots/fig5_samples.png)\
 *Gambar 4. Enam sampel pertama per sel (model EMA, x_T sama di setiap posisi).*
@@ -189,7 +191,7 @@ Hal ini berarti FID dari 1k sampel bisa meleset puluhan poin dan **tidak boleh**
 - **Silent failure pada label GPU.** Saat run dilanjutkan, GPU *saat ini* dituliskan oleh sampler ke `meta.json`. Perbaikan dari AI belum dicommit, sehingga versi lama yang dipakai pada run A100. Akibatnya, 7 sel yang diukur di L4 tercatat sebagai A100. Yang terdampak hanya kolom waktu dan GPU, sedangkan FID tidak. Kolom tersebut sudah dikoreksi, dan sel campuran L4+A100 tidak dipakai untuk analisis waktu.
 - **Hipotesis salah di draf laporan ini.** Pada draf AI, gap σ̂ S = 100 diduga disebabkan oleh "hanya 96 langkah unik". Setelah kode resmi diperiksa, ternyata kode resmi memiliki duplikat yang sama, sehingga hipotesis tersebut dibuang. Pada draf yang sama juga dituliskan rasio "1,3–2,1× di semua sel" yang tidak cocok dengan CSV, dan rasio tersebut sudah dihitung ulang.
 
-> [ISI: 2–4 kalimat refleksi pribadi, yakni kapan output AI dipercaya, kapan output tersebut dicek, dan apa yang akan dilakukan secara berbeda.]
+**Refleksi.** Output AI paling dapat dipercaya untuk kode yang hasilnya langsung bisa diuji, misalnya pipeline sampling dan konversi bobot yang dicek lewat smoke test dan uji kesetaraan. Sebaliknya, klaim AI tentang fakta di luar kode, seperti isi checkpoint dan detail paper, ternyata paling sering salah dan paling mahal akibatnya, karena satu klaim yang tidak dicek menghabiskan kurang lebih 7 jam GPU. Oleh karena itu, pada proyek berikutnya setiap klaim AI tentang checkpoint, paper, atau angka akan dicocokkan terlebih dahulu dengan sumber primernya sebelum run panjang dijalankan.
 
 ## VI. Keterbatasan dan Reproduksi
 
