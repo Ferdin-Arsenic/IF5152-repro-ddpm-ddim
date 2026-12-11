@@ -1,7 +1,8 @@
-# torch/torchvision come from the Colab image; their versions are recorded by src.env_report.
-# Versions below were tested locally (CPU smoke tests); re-pin from Colab `pip freeze` after E0.
+# Versions used in the real Colab runs (full list: results/logs/pip_freeze_colab.txt, results/env_colab_01.json):
+#   Python 3.13.16, torch 2.14.1+cu130 and torchvision 0.29.1+cu130 (both come from the Colab image, so they are not pinned here).
+# Local CPU smoke tests need a CPU build of torch/torchvision (see README); other local package versions may differ slightly.
 diffusers==0.43.0
 torch-fidelity==0.4.0
-scipy
-matplotlib
-pandas
+scipy==1.16.3
+matplotlib==3.10.0
+pandas==2.2.3
